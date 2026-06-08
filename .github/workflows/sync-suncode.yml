@@ -1,0 +1,62 @@
+name: Sync Suncode Images
+
+on:
+  workflow_dispatch:
+    inputs:
+      appid:
+        description: "手动同步单个 appid；留空时按 config/apps.json 批量同步"
+        required: false
+        type: string
+      config_path:
+        description: "批量同步时使用的配置文件路径"
+        required: false
+        default: "config/apps.json"
+        type: string
+  schedule:
+    - cron: "15 3 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Sync images with CookieCloud
+        env:
+          COOKIE_CLOUD_HOST: ${{ secrets.COOKIE_CLOUD_HOST }}
+          COOKIE_CLOUD_UUID: ${{ secrets.COOKIE_CLOUD_UUID }}
+          COOKIE_CLOUD_PASSWORD: ${{ secrets.COOKIE_CLOUD_PASSWORD }}
+          COOKIE_CLOUD_DOMAIN_KEYWORDS: developers.weixin.qq.com
+        run: |
+          if [ -n "${{ github.event.inputs.appid }}" ]; then
+            node src/index.js cookiecloud-fetch "${{ github.event.inputs.appid }}"
+          else
+            node src/index.js cookiecloud-sync --config "${{ github.event.inputs.config_path || 'config/apps.json' }}"
+          fi
+
+      - name: Commit changes
+        run: |
+          if git diff --quiet -- assets/suncodes; then
+            echo "No image changes detected."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/suncodes
+          git commit -m "chore: sync suncode images"
+          git push

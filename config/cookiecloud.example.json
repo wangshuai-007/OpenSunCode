@@ -1,0 +1,6 @@
+{
+  "host": "https://your-cookiecloud.example.com",
+  "uuid": "your-cookiecloud-uuid",
+  "password": "your-cookiecloud-password",
+  "domainKeywords": ["developers.weixin.qq.com"]
+}

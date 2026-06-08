@@ -1,0 +1,24 @@
+{
+  "name": "opensuncode",
+  "version": "0.1.0",
+  "description": "Pull protected WeChat community mini-program code images with local browser login automation and CookieCloud-powered GitHub Actions.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "opensuncode": "src/index.js"
+  },
+  "scripts": {
+    "serve": "node src/index.js serve",
+    "login": "node src/index.js login",
+    "fetch": "node src/index.js fetch",
+    "sync": "node src/index.js sync",
+    "cookiecloud-fetch": "node src/index.js cookiecloud-fetch",
+    "test": "node tests/cookies.test.js && node tests/cookiecloud.test.js && node tests/cookiecloud-config.test.js && node tests/public-urls.test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "playwright-core": "^1.54.0"
+  }
+}

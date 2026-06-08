@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>opensuncode</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">Protected Mini Program Codes</p>
+        <h1>opensuncode</h1>
+        <p class="hero-copy">
+          用本地受控浏览器完成微信开放社区扫码登录，再按 appid 抓取并保存小程序码图片。
+        </p>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>登录状态</h2>
+            <span id="status-pill" class="pill pill-idle">未检测</span>
+          </div>
+          <p id="status-text" class="panel-copy">正在读取本地登录态...</p>
+          <div class="actions">
+            <button id="login-btn" class="action action-primary" type="button">
+              启动扫码登录
+            </button>
+            <button id="clear-btn" class="action action-ghost" type="button">
+              清理本地登录态
+            </button>
+          </div>
+          <p class="hint">
+            扫码会在新的 Chrome/Edge 窗口中完成。首次登录后，cookie 会缓存在当前项目的
+            <code>data/session/</code> 下。
+          </p>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <h2>按 appid 抓图</h2>
+            <span class="pill pill-dark">本地保存</span>
+          </div>
+          <label class="field">
+            <span>小程序 appid</span>
+            <input
+              id="appid-input"
+              type="text"
+              placeholder="例如：wxcff7381e631cf54e"
+              autocomplete="off"
+            />
+          </label>
+          <div class="actions">
+            <button id="fetch-btn" class="action action-accent" type="button">
+              抓取并保存
+            </button>
+          </div>
+          <p id="fetch-result" class="hint">
+            图片会写入 <code>assets/suncodes/</code>，并同步更新索引文件。
+          </p>
+        </article>
+      </section>
+
+      <section class="panel panel-wide">
+        <div class="panel-heading">
+          <h2>CookieCloud 配置</h2>
+          <span class="pill pill-dark">本地文件</span>
+        </div>
+        <div class="config-meta">
+          <p id="cookiecloud-path" class="hint">配置文件：读取中...</p>
+          <p id="cookiecloud-sources" class="hint">当前优先级：读取中...</p>
+        </div>
+        <div class="config-grid">
+          <label class="field">
+            <span>CookieCloud Host</span>
+            <input id="cookiecloud-host" type="text" placeholder="https://your-cookiecloud.example.com" />
+          </label>
+          <label class="field">
+            <span>UUID</span>
+            <input id="cookiecloud-uuid" type="text" placeholder="your-cookiecloud-uuid" />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input id="cookiecloud-password" type="password" placeholder="your-cookiecloud-password" />
+          </label>
+          <label class="field">
+            <span>Domain Keywords</span>
+            <input id="cookiecloud-domains" type="text" placeholder="developers.weixin.qq.com" />
+          </label>
+        </div>
+        <div class="actions">
+          <button id="cookiecloud-save-btn" class="action action-primary" type="button">
+            保存 CookieCloud 配置
+          </button>
+        </div>
+        <p id="cookiecloud-result" class="hint">
+          页面会把配置保存到本地文件，CLI 与服务端共用；当前抓图只需要
+          <code>openid</code>、<code>csrf_token</code>、<code>s_rand_info</code>、<code>s_sid</code>。
+        </p>
+        <div class="guide-box">
+          <h3>使用 CookieCloud 获取图片的方法</h3>
+          <ol class="guide-list">
+            <li>先在浏览器里登录微信开放社区，并确保 CookieCloud 已同步到该浏览器的 cookie。</li>
+            <li>在当前页面填写并保存 CookieCloud 的 Host、UUID、Password。</li>
+            <li>单个 appid 抓图：在项目目录执行 <code>npm run cookiecloud-fetch -- &lt;appid&gt;</code>。</li>
+            <li>批量抓图：先维护 <code>config/apps.json</code>，再执行 <code>npm run cookiecloud-sync</code>。</li>
+            <li>GitHub Action 只负责使用 CookieCloud cookie 拉图，不负责扫码登录。</li>
+          </ol>
+          <p class="hint">
+            当前页面里的“抓取并保存”按钮仍然走本地浏览器登录态；CookieCloud 方案主要给 CLI 和 GitHub Action 使用。
+          </p>
+        </div>
+      </section>
+
+      <section class="panel panel-wide">
+        <div class="panel-heading">
+          <h2>已保存图片</h2>
+          <span id="saved-count" class="pill pill-dark">0 项</span>
+        </div>
+        <div id="saved-list" class="saved-list"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

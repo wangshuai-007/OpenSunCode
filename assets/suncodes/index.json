@@ -1,0 +1,22 @@
+{
+  "generatedAt": "2026-06-08T17:16:51.076Z",
+  "repository": null,
+  "items": [
+    {
+      "appid": "wx05f3805024907b1c",
+      "fileName": "wx05f3805024907b1c.jpg",
+      "relativePath": "assets/suncodes/wx05f3805024907b1c.jpg",
+      "contentType": "image/jpg",
+      "size": 89161,
+      "source": "cookiecloud",
+      "sourceUrl": "https://developers.weixin.qq.com/community/ngi/personal/suncode/wx05f3805024907b1c",
+      "savedAt": "2026-06-08T17:16:51.076Z",
+      "pagesUrl": null,
+      "jsdelivrUrl": null,
+      "publicUrls": {
+        "githubPages": null,
+        "jsdelivr": null
+      }
+    }
+  ]
+}
